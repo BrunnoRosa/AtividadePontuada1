@@ -28,7 +28,7 @@ public class FuncionarioController {
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("Mensagem", "Funcionário cadastrado com sucesso. ✅"));
     }
 
-    @PutMapping
+    @PutMapping ("/{id}")
     public ResponseEntity<Map<String, Object>> atualizar (@PathVariable Long id, @RequestBody FuncionarioModel model){
         service.atualizarFuncionario(id, model);
 

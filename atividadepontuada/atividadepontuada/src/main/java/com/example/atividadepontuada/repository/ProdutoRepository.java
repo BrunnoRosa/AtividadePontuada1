@@ -4,8 +4,9 @@ import com.example.atividadepontuada.model.ProdutoModel;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-@Repository
-public interface ProdutoRepository extends JpaRepository<ProdutoModel, Long> {
+import java.util.Optional;
 
-    boolean findByNome(String nome);
+@Repository
+public interface ProdutoRepository extends JpaRepository<ProdutoModel, Long >{
+    Optional <ProdutoModel> findByLote (String lote);
 }

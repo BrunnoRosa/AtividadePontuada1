@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/entegadores")
+@RequestMapping("/entregadores")
 public class EntregadorController {
 
     @Autowired
@@ -29,7 +29,7 @@ public class EntregadorController {
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("Mensagem", "Entregador cadastrado com sucesso. ✅"));
     }
 
-    @PutMapping
+    @PutMapping ("/{id}")
     public ResponseEntity<Map<String, Object>> atualizar (@PathVariable Long id, @RequestBody EntregadorModel model){
         service.atualizarEntregador(id, model);
 

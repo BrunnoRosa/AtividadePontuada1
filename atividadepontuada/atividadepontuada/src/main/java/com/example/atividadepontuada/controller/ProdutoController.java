@@ -28,7 +28,7 @@ public class ProdutoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("Mensagem", "Produto cadastrado com sucesso. ✅"));
     }
 
-    @PutMapping
+    @PutMapping ("/{id}")
     public ResponseEntity<Map<String, Object>> atualizar (@PathVariable Long id, @RequestBody ProdutoModel model){
         service.atualizarProduto(id, model);
 

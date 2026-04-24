@@ -29,7 +29,7 @@ public class ClienteController {
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("Mensagem", "Cliente cadastrado com sucesso. ✅"));
     }
 
-    @PutMapping
+    @PutMapping ("/{id}")
     public ResponseEntity<Map<String, Object>> atualizar (@PathVariable Long id, @RequestBody ClienteModel model){
         service.atualizarCliente(id, model);
 

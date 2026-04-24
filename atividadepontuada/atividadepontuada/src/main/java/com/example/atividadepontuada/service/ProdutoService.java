@@ -17,8 +17,9 @@ public class ProdutoService {
     public List<ProdutoModel> listarTodos(){
         return repository.findAll();
     }
+
     public ProdutoModel salvarProduto (ProdutoModel model){
-        if (repository.findByNome(model.getNome())){
+        if (repository.findByLote(model.getLote()).isPresent()){
             throw new RuntimeException ("Produto já cadastrado ❌");
         }
         return repository.save(model);
